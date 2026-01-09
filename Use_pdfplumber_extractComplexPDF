@@ -1,0 +1,28 @@
+# Install pdfplumber if not already installed
+!pip install pdfplumber
+
+import pdfplumber
+import csv
+
+pdf_path = "/content/drive/Shareddrives/020_研究部/021_研究チーム/大学/010_徐/Task/NGS-38/202510BiomeMaker/2ND_B1.pdf"
+csv_output = "b21extracted_text.csv"
+
+data = []
+
+with pdfplumber.open(pdf_path) as pdf:
+    for page in pdf.pages:
+        # Extract text from the page
+        text = page.extract_text()
+        
+        if text:
+            # Split by new lines and add to list
+            for line in text.split('\n'):
+                data.append([line]) # Append as a list for CSV row
+
+# Write to CSV
+with open(csv_output, "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Content"]) # Header
+    writer.writerows(data)
+
+print(f"Text extracted and saved to {csv_output}")
