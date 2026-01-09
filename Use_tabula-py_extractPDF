@@ -1,0 +1,28 @@
+!pip install tabula-py
+
+import tabula
+import pandas as pd
+
+# Replace 'your_file.pdf' with your actual filename
+pdf_path = "/content/drive/Shareddrives/020_研究部/021_研究チーム/大学/010_徐/Task/NGS-38/202510BiomeMaker/2ND_B1.pdf"
+
+# Read all tables from the PDF
+# pages='all' looks through the whole document
+tables = tabula.read_pdf(pdf_path, pages='all', multiple_tables=True)
+
+print(f"Found {len(tables)} tables.")
+
+# Check the first table to see if it looks right
+if len(tables) > 0:
+    print("Preview of the first table:")
+    display(tables[0].head())
+
+    # Export the first table to CSV
+    tables[0].to_csv("extracted_table.csv", index=False)
+    print("Saved 'extracted_table.csv'")
+
+# OPTIONAL: Combine ALL tables into one big CSV
+if len(tables) > 1:
+    all_tables = pd.concat(tables)
+    all_tables.to_csv("all_tables_combined.csv", index=False)
+    print("Saved 'all_tables_combined.csv'")
