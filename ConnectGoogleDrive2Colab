@@ -1,0 +1,10 @@
+# connect google drive to google colab
+from google.colab import drive
+import os
+
+# 1. Mount Drive
+drive.mount('/content/drive')
+
+# 2. Define Project Path (Best Practice)
+# This makes your code portable. You only change this one line.
+project_path = '/content/drive/My Drive/Data_Science_Projects/20260109'
